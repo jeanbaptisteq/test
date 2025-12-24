@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Neon Drift Runner</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="hud">
+        <div class="hud__title">Neon Drift Runner</div>
+        <div class="hud__stats">
+          <span>Score: <strong id="score">0</strong></span>
+          <span>Best: <strong id="best">0</strong></span>
+        </div>
+      </header>
+
+      <section class="canvas-wrap" aria-label="Game area">
+        <canvas id="game" width="480" height="720"></canvas>
+        <div class="overlay" id="overlay">
+          <h1>Neon Drift Runner</h1>
+          <p>Tap left/right to dodge the drones.</p>
+          <button id="start">Tap to Start</button>
+        </div>
+      </section>
+
+      <footer class="controls">
+        <div>
+          <span class="pill">Left</span>
+          <span class="pill">Right</span>
+        </div>
+        <p>Keyboard: ◀ ▶ • Touch: tap left/right halves</p>
+      </footer>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

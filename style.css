@@ -1,0 +1,130 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #0a0b16;
+  color: #e8e8f0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, #1b2142, #05060d 60%);
+}
+
+.game-shell {
+  width: min(95vw, 540px);
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem 1.25rem 2rem;
+  background: rgba(10, 12, 24, 0.85);
+  border-radius: 24px;
+  border: 1px solid rgba(88, 105, 196, 0.35);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hud__title {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9fd6ff;
+}
+
+.hud__stats {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.95rem;
+}
+
+.canvas-wrap {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(111, 151, 255, 0.25);
+  background: linear-gradient(180deg, #10142b, #0c0f1c);
+}
+
+canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: manipulation;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: rgba(8, 10, 22, 0.75);
+  backdrop-filter: blur(6px);
+}
+
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.overlay h1 {
+  font-size: 1.8rem;
+  color: #c1ddff;
+}
+
+.overlay button {
+  border: none;
+  border-radius: 999px;
+  padding: 0.85rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0b0e18;
+  background: linear-gradient(120deg, #7ee0ff, #a7a0ff);
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(126, 224, 255, 0.25);
+}
+
+.controls {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #b7c4ea;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(121, 138, 228, 0.2);
+  margin: 0 0.25rem;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .game-shell {
+    border-radius: 18px;
+    padding: 1.25rem 1rem 1.5rem;
+  }
+
+  .hud__stats {
+    flex-direction: column;
+    gap: 0.35rem;
+    align-items: flex-end;
+  }
+}
